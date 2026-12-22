@@ -15,13 +15,24 @@
         <span class="brand-badge">LVL.04</span>
         <span>AKSHYA....</span>
       </a>
-      <nav class="site-nav" aria-label="Primary Navigation">
+      <nav id="primary-nav" class="site-nav" aria-label="Primary Navigation">
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#quests">Quests</a>
         <a href="#milestones">Milestones</a>
         <a href="#contact">Contact</a>
       </nav>
+       <button
+        type="button"
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
     </div>
   </header>
 <body>
@@ -184,84 +195,20 @@
         </article>
       </div>
     </section>
-    <section id="quests" class="dojo-section">
+        <section id="quests" class="dojo-section">
       <div class="section-heading">
         <span class="section-eyebrow">03 // QUEST BOARD</span>
         <h2 class="section-title">Completed Quests</h2>
       </div>
 
-      <div class="quests-list">
-        <article class="dojo-card quest-card">
-          <div class="quest-top">
-            <span class="quest-badge">QUEST // 01</span>
-            <span class="quest-status">CLEARED</span>
-          </div>
-          <h3 class="quest-title">AI-Powered Pothole Detection and Analysis System</h3>
-          <ul class="quest-stack">
-            <li>Python</li>
-            <li>FastAPI</li>
-            <li>React</li>
-            <li>Vite</li>
-            <li>YOLO11n-Seg</li>
-            <li>OpenCV</li>
-          </ul>
-          <ul class="quest-points">
-            <li>Trained a YOLO11n-Seg instance segmentation model for pothole detection and integrated it with a Python FastAPI backend and React + Vite frontend.</li>
-            <li>Built REST API endpoints returning segmentation masks, confidence scores, and annotated output images, paired with image upload, validation, and result visualization.</li>
-          </ul>
-          <details class="quest-log">
-            <summary class="quest-summary">Inspect Quest Log</summary>
-            <p class="quest-note">
-              Implemented mask-based hazard ranking and pixel-space area estimation, along with physical dimension reporting when valid calibration data is available.
-            </p>
-          </details>
-        </article>
-
-        <article class="dojo-card quest-card">
-          <div class="quest-top">
-            <span class="quest-badge">QUEST // 02</span>
-            <span class="quest-status">CLEARED</span>
-          </div>
-          <h3 class="quest-title">PRAVAAH ERP – Course and Schedule Planner Module</h3>
-          <ul class="quest-stack">
-            <li>Django</li>
-            <li>MySQL</li>
-            <li>GitHub</li>
-          </ul>
-          <ul class="quest-points">
-            <li>Built course planning and schedule management functionality inside a collaborative 22-member ERP development team mentored by L&T Skill Trainers Academy.</li>
-            <li>Implemented attendance tracking, timetable generation, and multi-batch and multi-course allocation workflows backed by MySQL.</li>
-          </ul>
-          <details class="quest-log">
-            <summary class="quest-summary">Inspect Quest Log</summary>
-            <p class="quest-note">
-              Contributed to Django application development and database integration across shared GitHub repositories in a multi-member team setup.
-            </p>
-          </details>
-        </article>
-
-        <article class="dojo-card quest-card">
-          <div class="quest-top">
-            <span class="quest-badge">QUEST // 03</span>
-            <span class="quest-status">CLEARED</span>
-          </div>
-          <h3 class="quest-title">Predictive Maintenance and Infrastructure Health Monitoring System</h3>
-          <ul class="quest-stack">
-            <li>Python</li>
-            <li>Streamlit</li>
-          </ul>
-          <ul class="quest-points">
-            <li>Built a Python pipeline for sensor time-series processing, anomaly detection, and risk scoring to flag high-risk infrastructure assets.</li>
-            <li>Created a Streamlit dashboard for asset health monitoring, alerts, risk visualization, and location mapping.</li>
-          </ul>
-          <details class="quest-log">
-            <summary class="quest-summary">Inspect Quest Log</summary>
-            <p class="quest-note">
-              Included explainable insights highlighting contributing sensor factors so operators can inspect why an asset received a given risk score.
-            </p>
-          </details>
-        </article>
+      <div class="quest-filters" role="group" aria-label="Filter quests by track">
+        <button type="button" class="filter-btn is-active" data-filter="all">All Quests</button>
+        <button type="button" class="filter-btn" data-filter="fullstack">Full-Stack & UI</button>
+        <button type="button" class="filter-btn" data-filter="backend">Backend & DB</button>
+        <button type="button" class="filter-btn" data-filter="ml">ML & Vision</button>
       </div>
+
+      <div class="quests-list" id="quests-container"></div>
     </section>
     <section id="milestones" class="dojo-section">
       <div class="section-heading">
@@ -314,6 +261,7 @@
         </ol>
       </div>
     </section>
+
     <section id="contact" class="dojo-section">
       <div class="section-heading">
         <span class="section-eyebrow">05 // FINAL MISSION</span>
@@ -371,5 +319,6 @@
       </nav>
     </div>
   </footer>
+  <script src="script.js" defer></script>
 </body>
 </html>
