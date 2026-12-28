@@ -108,3 +108,226 @@ filterButtons.forEach((btn) => {
 });
 
 renderProjects("all");
+const THEME_STORAGE_KEY = "dojo-theme";
+const themeToggleBtn = document.getElementById("theme-toggle");
+
+function applyTheme(theme) {
+  const normalized = theme === "light" ? "light" : "dark";
+  const isDark = normalized === "dark";
+
+  document.body.classList.remove("dark", "light");
+  document.body.classList.add(normalized);
+
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, normalized);
+  } catch (err) {
+    console.warn("Could not save theme:", err);
+  }
+
+  if (themeToggleBtn) {
+    themeToggleBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+    themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+  }
+}
+
+applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "dark");
+
+if (themeToggleBtn && !themeToggleBtn.dataset.themeBound) {
+  themeToggleBtn.dataset.themeBound = "true";
+  themeToggleBtn.addEventListener("click", () => {
+    const nextTheme = document.body.classList.contains("dark") ? "light" : "dark";
+    applyTheme(nextTheme);
+  });
+}
+
+
+//`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100`;
+// "https://api.github.com/users/AkshyaGharat/repos-broken" ===
+const GITHUB_USERNAME = "AkshyaGharat";
+const REPOS_API_URL =`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100` ;
+const reposStatusEl = document.getElementById("repos-status");
+const reposContainerEl = document.getElementById("repos-container");
+
+function safeText(value, fallback) {
+  if (!value) return fallback;
+  return typeof escapeHtml === "function" ? escapeHtml(value) : String(value);
+}
+
+function renderRepos(repos) {
+  if (!reposContainerEl) return;
+
+  if (!Array.isArray(repos) || repos.length === 0) {
+    reposContainerEl.innerHTML = "";
+    if (reposStatusEl) {
+      reposStatusEl.textContent = "No public repositories found.";
+      reposStatusEl.classList.remove("is-error");
+    }
+    return;
+  }
+
+  const sorted = [...repos].sort((a, b) => {
+    if (b.stargazers_count !== a.stargazers_count) {
+      return b.stargazers_count - a.stargazers_count;
+    }
+    return new Date(b.updated_at) - new Date(a.updated_at);
+  });
+
+  reposContainerEl.innerHTML = sorted
+    .slice(0, 9)
+    .map((repo) => {
+      const name = safeText(repo.name, "Untitled Repo");
+      const description = safeText(repo.description, "No description yet.");
+      const language = safeText(repo.language, "Misc");
+      const stars = Number(repo.stargazers_count) || 0;
+      const url = safeText(repo.html_url, "#");
+
+      return `
+        <article class="repo-card">
+          <h3 class="repo-name">${name}</h3>
+          <p class="repo-description">${description}</p>
+          <div class="repo-meta">
+            <span>${language}</span>
+            <span>★ ${stars}</span>
+          </div>
+          <a class="repo-link" href="${url}" target="_blank" rel="noopener noreferrer">
+            View on GitHub →
+          </a>
+        </article>
+      `;
+    })
+    .join("");
+
+  if (reposStatusEl) {
+    reposStatusEl.textContent = `Showing ${Math.min(sorted.length, 9)} of ${sorted.length} public repositories.`;
+    reposStatusEl.classList.remove("is-error");
+  }
+}
+
+const repoLanguageFilterEl = document.getElementById("repo-language-filter");
+let allRepos = [];
+
+function populateLanguageFilter(repos) {
+  if (!repoLanguageFilterEl) return;
+
+  const languages = [
+    ...new Set(
+      repos
+        .map((repo) => repo.language)
+        .filter((lang) => typeof lang === "string" && lang.trim().length > 0)
+    ),
+  ].sort((a, b) => a.localeCompare(b));
+
+  repoLanguageFilterEl.innerHTML =
+    '<option value="all">All languages</option>' +
+    languages
+      .map((lang) => {
+        const safeLang = safeText(lang, "");
+        return `<option value="${safeLang}">${safeLang}</option>`;
+      })
+      .join("");
+
+  repoLanguageFilterEl.disabled = languages.length === 0;
+  repoLanguageFilterEl.value = "all";
+}
+
+function renderRepos(repos) {
+  if (!reposContainerEl) return;
+
+  const selectedLanguage = repoLanguageFilterEl ? repoLanguageFilterEl.value : "all";
+  const filtered =
+    selectedLanguage === "all"
+      ? repos
+      : repos.filter((repo) => repo.language === selectedLanguage);
+
+  if (!Array.isArray(filtered) || filtered.length === 0) {
+    reposContainerEl.innerHTML = "";
+    if (reposStatusEl) {
+      reposStatusEl.textContent =
+        selectedLanguage === "all"
+          ? "No public repositories found."
+          : `No public repositories found for ${selectedLanguage}.`;
+      reposStatusEl.classList.remove("is-error");
+    }
+    return;
+  }
+
+  const sorted = [...filtered].sort((a, b) => {
+    if (b.stargazers_count !== a.stargazers_count) {
+      return b.stargazers_count - a.stargazers_count;
+    }
+    return new Date(b.updated_at) - new Date(a.updated_at);
+  });
+
+  reposContainerEl.innerHTML = sorted
+    .slice(0, 9)
+    .map((repo) => {
+      const name = safeText(repo.name, "Untitled Repo");
+      const description = safeText(repo.description, "No description yet.");
+      const language = safeText(repo.language, "Misc");
+      const stars = Number(repo.stargazers_count) || 0;
+      const url = safeText(repo.html_url, "#");
+
+      return `
+        <article class="repo-card">
+          <h3 class="repo-name">${name}</h3>
+          <p class="repo-description">${description}</p>
+          <div class="repo-meta">
+            <span>${language}</span>
+            <span>★ ${stars}</span>
+          </div>
+          <a class="repo-link" href="${url}" target="_blank" rel="noopener noreferrer">
+            View on GitHub →
+          </a>
+        </article>
+      `;
+    })
+    .join("");
+
+  if (reposStatusEl) {
+    const shown = Math.min(sorted.length, 9);
+    const label = selectedLanguage === "all" ? "public repositories" : `${selectedLanguage} repositories`;
+    reposStatusEl.textContent = `Showing ${shown} of ${sorted.length} ${label}.`;
+    reposStatusEl.classList.remove("is-error");
+  }
+}
+
+if (repoLanguageFilterEl) {
+  repoLanguageFilterEl.addEventListener("change", () => {
+    renderRepos(allRepos);
+  });
+}
+
+async function loadRepos() {
+  if (!reposContainerEl) return;
+
+  if (repoLanguageFilterEl) {
+    repoLanguageFilterEl.disabled = true;
+  }
+
+  if (reposStatusEl) {
+    reposStatusEl.textContent = "Loading...";
+    reposStatusEl.classList.remove("is-error");
+  }
+
+  try {
+    const response = await fetch(REPOS_API_URL);
+    if (!response.ok) {
+      throw new Error(`GitHub API responded with status ${response.status}`);
+    }
+
+    allRepos = await response.json();
+    populateLanguageFilter(allRepos);
+    renderRepos(allRepos);
+  } catch (error) {
+    allRepos = [];
+    reposContainerEl.innerHTML = "";
+    if (reposStatusEl) {
+      reposStatusEl.textContent =
+        "Could not load GitHub repositories right now. Please try again later.";
+      reposStatusEl.classList.add("is-error");
+    }
+    console.error("Failed to load GitHub repos:", error);
+  }
+}
+
+loadRepos();

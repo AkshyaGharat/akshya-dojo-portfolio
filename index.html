@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<header class="site-header">
+  <header class="site-header">
     <div class="header-inner">
       <a href="#top" class="brand-mark">
         <span class="brand-badge">LVL.04</span>
@@ -19,22 +19,35 @@
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#quests">Quests</a>
+        <a href="#github-repos">Repos</a>
         <a href="#milestones">Milestones</a>
         <a href="#contact">Contact</a>
       </nav>
-       <button
-        type="button"
-        class="nav-toggle"
-        aria-label="Toggle navigation menu"
-        aria-expanded="false"
-        aria-controls="primary-nav"
-      >
-        <span class="nav-toggle-bar" aria-hidden="true"></span>
-        <span class="nav-toggle-bar" aria-hidden="true"></span>
-        <span class="nav-toggle-bar" aria-hidden="true"></span>
-      </button>
+      <div class="header-actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-pressed="false"
+          aria-label="Toggle dark mode"
+        >
+          Dark Mode
+        </button>
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
   </header>
+
 <body>
   <main id="top" class="dojo-main">
     <section id="hero" class="hero-section">
@@ -210,6 +223,23 @@
 
       <div class="quests-list" id="quests-container"></div>
     </section>
+        <section id="github-repos" class="dojo-section">
+      <div class="section-heading">
+        <span class="section-eyebrow">03B // LIVE ARCHIVE</span>
+        <h2 class="section-title">My GitHub Repos</h2>
+      </div>
+      <div class="repos-controls">
+        <label for="repo-language-filter" class="repo-filter-label">Language</label>
+        <select id="repo-language-filter" class="repo-filter-select" disabled>
+          <option value="all">All languages</option>
+        </select>
+      </div>
+
+
+      <p id="repos-status" class="repos-status" role="status">Loading...</p>
+      <div id="repos-container" class="repos-grid" aria-live="polite"></div>
+    </section>
+
     <section id="milestones" class="dojo-section">
       <div class="section-heading">
         <span class="section-eyebrow">04 // TROPHIES & CAMPAIGN LOG</span>
