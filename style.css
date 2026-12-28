@@ -1062,4 +1062,230 @@ body {
   border-color: transparent;
   font-weight: 600;
 }
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
 
+.theme-toggle {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  opacity: 0.8;
+}
+
+/* === Week 3: Dark Theme Class on <body> === */
+body.dark {
+  background-color: #0f1117;
+  color: #e8ecf1;
+  /* Override your existing :root color variables if you have them: */
+  --bg: #0f1117;
+  --surface: #181c26;
+  --card-bg: #181c26;
+  --text: #e8ecf1;
+  --text-muted: #a6b0c0;
+  --border: #2a3142;
+}
+
+body.dark .site-header,
+body.dark .dojo-card,
+body.dark .repo-card {
+  background-color: #181c26;
+  border-color: #2a3142;
+  color: #e8ecf1;
+}
+
+/* === Week 3: GitHub Repos Grid === */
+.repos-status {
+  margin: 0.75rem 0 1.25rem;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.repos-status.is-error {
+  color: #d9534f;
+  font-weight: 600;
+}
+
+.repos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.repo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 10px;
+}
+
+.repo-name {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.repo-description {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+.repo-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  opacity: 0.85;
+}
+
+.repo-link {
+  align-self: flex-start;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: underline;
+  color: inherit;
+}
+
+
+body.light .site-header,
+body.light .dojo-card,
+body.light .repo-card {
+  background-color: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+/* === Explicit Dark Mode (high-contrast dark palette) === */
+body.dark {
+  --bg: #0b0e14;
+  --surface: #141923;
+  --card-bg: #141923;
+  --text: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border: #2c3548;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+body.dark .site-header,
+body.dark .dojo-card,
+body.dark .repo-card {
+  background-color: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+/* === Light Mode Complete Contrast Fix === */
+
+/* 1. Brand mark in header ("AKSHYA....") */
+body.light .brand-mark,
+body.light .brand-mark span:not(.brand-badge),
+body.light .site-nav a {
+  color: #111827;
+}
+
+/* 2. Hero Dojo Dossier card: match light surface & remove coral text backgrounds */
+body.light .dossier-card,
+body.light .hero-card,
+body.light aside {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  color: #111827;
+}
+
+body.light .dossier-card h2,
+body.light .dossier-card h3,
+body.light .dossier-card p,
+body.light .dossier-card .dossier-eyebrow,
+body.light .hero-card h2,
+body.light .hero-card h3,
+body.light .hero-card p {
+  background: transparent;
+  color: #111827;
+}
+
+/* 3. About -> Current Standing bold labels (Degree:, Timeline:, etc.) */
+body.light .about-card strong,
+body.light .standing-card strong,
+body.light .dojo-card strong,
+body.light .card strong {
+  color: #111827;
+}
+
+/* 4. Unselected Quest filter pills (readable light text on dark pill) */
+body.light .filter-btn:not(.is-active) {
+  background-color: #1f2430;
+  color: #f3f4f6;
+  border-color: #374151;
+}
+
+body.light .filter-btn.is-active {
+  color: #111827;
+}
+
+/* 5. Contact card: PHONE value and HANDLES links */
+body.light #contact .contact-value,
+body.light #contact .contact-meta,
+body.light #contact a:not(.btn):not(.button),
+body.light #contact p {
+  color: #1f2937;
+}
+
+body.light #contact a[href^="mailto:"] {
+  color: #059669; /* darker emerald so email stays readable on white */
+}
+/* === Week 3 Stretch: Language Filter Dropdown === */
+.repos-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.repo-filter-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.repo-filter-select {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border-radius: 6px;
+  background-color: var(--surface, #181c26);
+  color: var(--text, #e8ecf1);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+body.light .repo-filter-select {
+  background-color: #ffffff;
+  color: #111827;
+  border-color: #d1d5db;
+}
+
+body.light {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --card-bg: #ffffff;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --border: #d1d5db;
+  background-color: var(--bg);
+  color: var(--text);
+}
